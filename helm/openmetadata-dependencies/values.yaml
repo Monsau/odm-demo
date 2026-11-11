@@ -113,10 +113,12 @@ airflow:
     # Airflow 3 API auth backends (nécessaire pour que l'UI OM récupère le statut des DAGs)
     - name: AIRFLOW__API__AUTH_BACKENDS
       value: "airflow.api.auth.backend.basic_auth,airflow.api.auth.backend.session"
-    # Workaround Airflow 3 + MySQL : downgrade FAB provider
-    - name: _PIP_ADDITIONAL_REQUIREMENTS
-      value: "apache-airflow-providers-fab==2.4.4"
     # Force LocalExecutor (override airflow.cfg)
+    # NOTE(2.1.0-rc1): le workaround _PIP_ADDITIONAL_REQUIREMENTS
+    # (downgrade FAB provider 2.4.4, epoque 2.0/Airflow 3.0) a ete retire —
+    # l'image ingestion 2.1 embarque un FAB provider compatible ; forcer
+    # l'install au demarrage cassait api-server (flask-appbuilder 4.6.3
+    # introuvable au pip install de boot).
     - name: AIRFLOW__CORE__EXECUTOR
       value: "LocalExecutor"
 
