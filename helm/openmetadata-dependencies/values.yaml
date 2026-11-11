@@ -103,7 +103,7 @@ airflow:
   images:
     airflow:
       repository: docker.getcollate.io/openmetadata/ingestion
-      tag: "2.0.0"
+      tag: "2.1.0-rc1"
       pullPolicy: Always
 
   # -- LocalExecutor car le stockage local-path ne supporte pas RWX
