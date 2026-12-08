@@ -10,7 +10,7 @@ replicaCount: 1
 image:
   repository: docker.getcollate.io/openmetadata/server
   pullPolicy: Always
-  tag: "2.1.0-rc1"
+  tag: "2.1.1"
 
 # -- Nom complet du release Helm
 fullnameOverride: "openmetadata"

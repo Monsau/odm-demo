@@ -23,7 +23,7 @@ spec:
   sources:
     - repoURL: https://helm.open-metadata.org
       chart: openmetadata-dependencies
-      targetRevision: 2.1.0-rc1
+      targetRevision: 2.1.1
       helm:
         valueFiles:
           - $values/helm/openmetadata-dependencies/values.yaml
