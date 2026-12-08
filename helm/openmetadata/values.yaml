@@ -101,21 +101,21 @@ openmetadata:
       enableSecureSocketConnection: false
 
     # -------------------------------------------------------------------------
-    # Base de données (MySQL)
+    # Base de données (PostgreSQL — moteur unique de la plateforme)
     # -------------------------------------------------------------------------
     database:
       enabled: true
-      host: mysql
-      port: 3306
+      host: openmetadata-dependencies-postgresql
+      port: 5432
       databaseName: openmetadata_db
-      dbScheme: mysql
-      driverClass: com.mysql.cj.jdbc.Driver
-      dbParams: "allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=UTC"
+      dbScheme: postgresql
+      driverClass: org.postgresql.Driver
+      dbParams: "sslmode=disable"
       auth:
-        username: openmetadata_user
+        username: postgres
         password:
-          secretRef: mysql-secrets
-          secretKey: openmetadata-mysql-password
+          secretRef: openmetadata-dependencies-postgresql
+          secretKey: postgres-password
 
     # -------------------------------------------------------------------------
     # Elasticsearch / OpenSearch
