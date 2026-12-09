@@ -39,7 +39,6 @@ openmetadata:
         - "https://auth.staging.server01/realms/tour-operator/protocol/openid-connect/certs"
       # Keycloak Authorization Endpoint (per OM Keycloak SSO guide)
       authority: "https://auth.staging.server01/realms/tour-operator/protocol/openid-connect/auth"
-      providerName: "Keycloak"
       # Client ID registered in Keycloak for the OpenMetadata OIDC client.
       clientId: "openmetadata"
       callbackUrl: "https://openmetadata.local/auth/callback"
