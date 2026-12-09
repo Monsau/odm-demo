@@ -102,7 +102,7 @@ airflow:
   # -- Image d'ingestion OpenMetadata (Airflow 3)
   images:
     airflow:
-      repository: docker.getcollate.io/openmetadata/ingestion
+      repository: server01:5000/arca-suite/openmetadata-ingestion
       tag: "2.1.1"
       pullPolicy: Always
 

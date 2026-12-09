@@ -8,7 +8,7 @@
 replicaCount: 1
 
 image:
-  repository: docker.getcollate.io/openmetadata/server
+  repository: server01:5000/arca-suite/openmetadata-server
   pullPolicy: Always
   tag: "2.1.1"
 
