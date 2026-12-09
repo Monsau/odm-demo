@@ -36,12 +36,13 @@ openmetadata:
       publicKeys:
         - "http://openmetadata:8585/api/v1/system/config/jwks"
         # Keycloak JWKS (certs) endpoint - use external HTTPS URL to match issuer
-        - "https://auth.192.168.11.150.nip.io/realms/tour-operator/protocol/openid-connect/certs"
+        - "https://auth.staging.server01/realms/tour-operator/protocol/openid-connect/certs"
       # Keycloak Authorization Endpoint (per OM Keycloak SSO guide)
-      authority: "https://auth.192.168.11.150.nip.io/realms/tour-operator/protocol/openid-connect/auth"
+      authority: "https://auth.staging.server01/realms/tour-operator/protocol/openid-connect/auth"
+      providerName: "Keycloak"
       # Client ID registered in Keycloak for the OpenMetadata OIDC client.
       clientId: "openmetadata"
-      callbackUrl: "http://openmetadata.local/callback"
+      callbackUrl: "https://openmetadata.local/auth/callback"
       responseType: code
       enableSelfSignup: true
       jwtPrincipalClaims:
@@ -62,15 +63,15 @@ openmetadata:
           secretKey: openmetadata-oidc-client-secret
         scope: "openid email profile"
         # Use external HTTPS URL to match Keycloak's issuer
-        discoveryUri: "https://auth.192.168.11.150.nip.io/realms/tour-operator/.well-known/openid-configuration"
+        discoveryUri: "https://auth.staging.server01/realms/tour-operator/.well-known/openid-configuration"
         useNonce: true
         preferredJwsAlgorithm: RS256
         responseType: code
         promptType: "login"
         # Leave this as `true` unless you explicitly want PKCE.
         disablePkce: true
-        callbackUrl: "http://openmetadata.local/callback"
-        serverUrl: "http://openmetadata.local"
+        callbackUrl: "https://openmetadata.local/auth/callback"
+        serverUrl: "https://openmetadata.local"
         clientAuthenticationMethod: client_secret_post
         tenant: ""
         maxClockSkew: ""
