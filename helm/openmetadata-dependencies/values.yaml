@@ -84,6 +84,25 @@ opensearch:
     - name: DISABLE_SECURITY_PLUGIN
       value: "true"
 
+
+# =============================================================================
+# PostgreSQL partage — moteur unique de la plateforme (héberge openmetadata_db,
+# smoke_src, et les bases internes). VIVAIT sous le bloc `airflow:` ; remonté à
+# la racine le 2026-12-10 lors du retrait d'Airflow (le prune l'avait emporté
+# avec — PVC data-openmetadata-dependencies-postgresql-0 conservé, réattaché).
+# =============================================================================
+postgresql:
+  enabled: true
+  image:
+    registry: docker.io
+    repository: bitnamilegacy/postgresql
+    tag: 16.1.0-debian-11-r20
+  auth:
+    enablePostgresUser: true
+    postgresPassword: postgres
+    # Base OM (migration MySQL→PG du 08/12) — l'entrypoint la crée seulement si absente.
+    database: openmetadata_db
+
 # =============================================================================
 # Airflow 3
 # =============================================================================
