@@ -1,0 +1,52 @@
+# =============================================================================
+# ArgoCD Application - OpenMetadata PostgreSQL dédié
+# PostgreSQL partagé de la plateforme (héberge openmetadata_db — migration
+# MySQL→PG du 08/12 — et les bases de démo smoke). Extrait du bloc airflow du
+# chart dependencies lors du retrait d'Airflow (2026-12-10) : le statefulset,
+# le service et le secret reprennent EXACTEMENT les mêmes noms
+# (fullnameOverride) — le PVC data-openmetadata-dependencies-postgresql-0
+# existant est réattaché tel quel, données intactes.
+# =============================================================================
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: openmetadata-postgresql
+  namespace: argocd
+  labels:
+    app.kubernetes.io/part-of: openmetadata
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: openmetadata
+  source:
+    repoURL: https://charts.bitnami.com/bitnami
+    chart: postgresql
+    targetRevision: "13.4.3"
+    helm:
+      values: |
+        fullnameOverride: openmetadata-dependencies-postgresql
+        image:
+          registry: docker.io
+          repository: bitnamilegacy/postgresql
+          tag: 16.1.0-debian-11-r20
+        architecture: standalone
+        auth:
+          enablePostgresUser: true
+          postgresPassword: postgres
+          # Base OM — créée seulement si absente (existe sur le PVC).
+          database: openmetadata_db
+        primary:
+          persistence:
+            enabled: true
+            size: 8Gi
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: openmetadata
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

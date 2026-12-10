@@ -16,6 +16,8 @@ spec:
   sourceRepos:
     - "git@github.com:Monsau/odm-demo.git"
     - "https://helm.open-metadata.org"
+    # PostgreSQL bitnami (app dédiée openmetadata-postgresql — héberge openmetadata_db)
+    - "https://charts.bitnami.com/bitnami"
 
   # Destinations autorisées
   destinations:

@@ -6,3 +6,4 @@ resources:
   - openmetadata-infra.yaml
   - openmetadata-dependencies.yaml
   - openmetadata-app.yaml
+  - openmetadata-postgresql.yaml
