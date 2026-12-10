@@ -154,7 +154,7 @@ openmetadata:
       type: "k8s"
       metadataApiEndpoint: http://openmetadata:8585/api
       k8s:
-        ingestionImage: "server01:5000/arca-suite/openmetadata-ingestion:2.1.1"
+        ingestionImage: "server01:5000/arca-suite/openmetadata-ingestion-base:2.1.1"
         imagePullPolicy: "IfNotPresent"
         ttlSecondsAfterFinished: 86400
         activeDeadlineSeconds: 7200
